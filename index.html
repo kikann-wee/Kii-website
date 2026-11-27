@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <body style="background-color: #E6D6FF ;">
+<head>
+<title>index.html</title>
+  <div class="flower-decor">
+    <span class="flower">🪻</span>
+    <span class="flower">💜</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🪻</span>
+    <span class="flower">🤍</span>
+</div>
+
+<div class="flower-divider">
+    ── ❀ ── ❀ ── ❀ ──
+</div>
+  <style>
+    .flower-decor {
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin: 15px;
+    opacity: 0.85;
+}
+
+.flower-divider {
+    text-align: center;
+    color: #9471C5;
+    margin: 20px;
+    letter-spacing: 5px;
+}
+
+.flower {
+    display: inline-block;
+    animation: floatFlower 3s ease-in-out infinite;
+}
+
+.flower:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.flower:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes floatFlower {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+    .secret-box {
+    background: #F5EDFF;
+    border-radius: 25px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 300px;
+    text-align: center;
+}
+
+.secret-box input {
+    padding: 12px;
+    border-radius: 20px;
+    border: 2px solid #C9B5E5;
+    width: 85%;
+    margin: 10px;
+}
+    .favorites {
+    text-align: center;
+    padding: 20px;
+}
+
+.fav-card {
+    background: #F5EDFF;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 300px;
+    box-shadow: 0 4px 12px #C9B5E5;
+}
+
+.fav-card h3 {
+    color: #8056B5;
+}
+
+.fav-card p {
+    color: #594477;
+    }
+button {
+    background: linear-gradient(135deg, #B99AE8, #9471C5);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 25px;
+    font-size: 14px;
+    margin: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #BCA6D8;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+  </style>
+</head>
+</html>
+<div style="text-align: center; padding: 40px 15px;">
+  <h1 style="color: #75549b">hello,i'm kikann!</h1>
+  <p style="color: #8B70AA;">★ A little space about me★</p>
+</div>
+<div style="text-align:center; padding:20px;">
+
+<button onclick="alert('Hello! Welcome to Kii website! ♡')"
+style="
+background-color:#9B7BC0;
+color:white;
+padding:15px 25px;
+border:none;
+border-radius:15px;
+font-size:16px;
+">
+Click Me ♡
+</button>
+
+</div>
+<div style="text-align:center; padding:20px;">
+
+<h2 style="color:#75549B;">Interactive Zone ♡</h2>
+
+<!-- RANDOM MESSAGE -->
+<button onclick="
+let pesan = [
+'Hello, Kii! ♡',
+'You are doing great!',
+'Have a wonderful day!',
+'Welcome to my website!',
+'Keep being creative!'
+];
+alert(pesan[Math.floor(Math.random()*pesan.length)]);
+">
+  
+Random Message ✨
+</button>
+
+<br><br>
+
+<!-- CLICK COUNTER -->
+<p style="color:#75549B;">Jumlah klik kamu:</p>
+<h2 id="counter" style="color:#75549B;">0</h2>
+
+<button onclick="
+jumlah++;
+document.getElementById('counter').innerHTML=jumlah;
+">
+Click Me! ♡
+</button>
+
+<br><br>
+
+<!-- SECRET MESSAGE -->
+<button onclick="
+let x=document.getElementById('secret');
+x.style.display = x.style.display === 'none' ? 'block' : 'none';
+">
+Secret Button 🤫
+</button>
+
+<p id="secret" style="display:none; color:#75549B;">
+You found my little secret! ♡
+</p>
+
+<br>
+
+<!-- BACKGROUND COLOR -->
+<button onclick="
+document.body.style.backgroundColor='#E6D6FF';
+">
+Purple 💜
+</button>
+
+<button onclick="
+document.body.style.backgroundColor='#D6EAF8';
+">
+Blue 🩵
+</button>
+
+<button onclick="
+document.body.style.backgroundColor='#FCE4EC';
+">
+Pink 🩷
+</button>
+
+</div>
+
+<script>
+let jumlah = 0;
+</script>
+<div class="favorites">
+    <h2>♡ My Favorites ♡</h2>
+
+    <div class="fav-card">
+        <h3>🎧 My Favorite Music</h3>
+        <p>My everything — Ariana Grande</p>
+        <p>Everything U Are — Hindia</p>
+        <p>Janji palsu — Hindia</p>
+    </div>
+
+    <div class="fav-card">
+        <h3>🎨 My Favorite Colors</h3>
+        <p>💜 Purple</p>
+        <p>💙 Blue</p>
+    </div>
+
+    <div class="fav-card">
+        <h3>✨ My Hobbies</h3>
+        <p>Listening to music</p>
+        <p>Learning to code</p>
+        <p>Playing games</p>
+    </div>
+</div>
+<body>
+<div class="secret-box">
+    <h2>🔐 Secret Area</h2>
+    <p>Only special people can enter!</p>
+
+    <input type="password" id="password"
+    placeholder="Enter the secret code">
+
+    <button onclick="checkPassword()">Unlock ♡</button>
+
+    <p id="result"></p>
+
+    <div id="secret-content" style="display:none;">
+        <h3>🎉 You found it!</h3>
+        <p>Welcome to Kii's little secret place!the secret is she love someone with initial m ♡</p>
+    </div>
+</div>
+</body>
+<script>
+function checkPassword() {
+    let code = document.getElementById("password").value;
+
+    if (code === "1002") {
+        document.getElementById("result").innerText =
+        "Access granted! ♡";
+
+        document.getElementById("secret-content").style.display = "block";
+    } else {
+        document.getElementById("result").innerText =
+        "Wrong code! Try again ><";
+    }
+}
+</script>
